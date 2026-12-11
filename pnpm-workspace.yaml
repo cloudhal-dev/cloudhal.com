@@ -2,7 +2,12 @@
 # Miniflare's 5.x betas pin ws 8.21.0 and @cloudflare/vite-plugin pins 8.22.0 exactly; both are
 # build and dev tools, and nothing in this site imports ws. Remove when `pnpm why -r ws` shows
 # nothing below 8.23.0 without it (the cloudhal monorepo carries the same override).
+# css-what below 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff; Dependabot
+# alerts #25-#27) comes in only through astro → svgo 4.1.0, at build time; 8.x is a major bump
+# (ESM-only), so Dependabot cannot lift it. Remove when `pnpm why -r css-what` shows nothing below
+# 8.1.0 without it (the cloudhal monorepo carries the same override, cloudhal#731).
 overrides:
+  "css-what@<8.1.0": 8.1.0
   "ws@>=8.0.0 <8.23.0": 8.23.1
 
 # Native build scripts must be explicitly approved (pnpm 12 `allowBuilds`).
