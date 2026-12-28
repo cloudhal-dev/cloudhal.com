@@ -6,8 +6,16 @@
 # alerts #25-#27) comes in only through astro → svgo 4.1.0, at build time; 8.x is a major bump
 # (ESM-only), so Dependabot cannot lift it. Remove when `pnpm why -r css-what` shows nothing below
 # 8.1.0 without it (the cloudhal monorepo carries the same override, cloudhal#731).
+# css-select below 7.0.0 brings domutils 3 (GHSA-67qx-9g9r-35qr, GHSA-qx47-vpjg-465w; alerts #30,
+# #31), only through astro → svgo 4, at build time; the fix is domutils 4, a major bump. Remove when
+# `pnpm why -r domutils` shows nothing below 4.1.0 without it (the cloudhal monorepo carries it too).
+# parse5 below 8.1.1 can be made to hang by incorrect surrogate pairs (GHSA-wp8c-jm64-5g84; alert
+# #29). @cloudhal/astro-renderer 0.18.0 pins 8.1.0 exactly; remove with the first Cloudhal release
+# after 0.18.0, which pins 8.1.1.
 overrides:
+  "css-select@<7.0.0": 7.0.0
   "css-what@<8.1.0": 8.1.0
+  "parse5@>=7.0.0 <8.1.1": 8.1.1
   "ws@>=8.0.0 <8.23.0": 8.23.1
 
 # Native build scripts must be explicitly approved (pnpm 12 `allowBuilds`).
