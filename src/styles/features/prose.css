@@ -27,6 +27,11 @@
 .ch-richtext {
   @apply space-y-4 py-6 leading-relaxed;
 }
+/* Reading text only, about 75 characters a line (`ch` is the width of a 0, wider than most
+   letters); tables, charts, code and surfaces keep the full column. */
+.ch-article .ch-richtext > :is(p, ul, ol, blockquote):not([class]) {
+  max-inline-size: 60ch;
+}
 .ch-richtext h1 {
   @apply text-3xl font-bold;
 }
