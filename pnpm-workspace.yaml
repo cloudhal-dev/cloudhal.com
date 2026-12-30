@@ -1,7 +1,8 @@
-# ws 8.x below 8.23.0 answers pings without bound (GHSA-37g9-w4hg-h9qr, Dependabot alert #24).
+# ws 8.x below 8.23.0 answers pings without bound (GHSA-37g9-w4hg-h9qr, Dependabot alert #24),
+# and below 8.23.2 a peer can crash it (GHSA-w7p6-25gg-jppr, alerts #32 and #33).
 # Miniflare's 5.x betas pin ws 8.21.0 and @cloudflare/vite-plugin pins 8.22.0 exactly; both are
 # build and dev tools, and nothing in this site imports ws. Remove when `pnpm why -r ws` shows
-# nothing below 8.23.0 without it (the cloudhal monorepo carries the same override).
+# nothing below 8.23.2 without it (the cloudhal monorepo carries the same override).
 # css-what below 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff; Dependabot
 # alerts #25-#27) comes in only through astro → svgo 4.1.0, at build time; 8.x is a major bump
 # (ESM-only), so Dependabot cannot lift it. Remove when `pnpm why -r css-what` shows nothing below
@@ -12,7 +13,7 @@
 overrides:
   "css-select@<7.0.0": 7.0.0
   "css-what@<8.1.0": 8.1.0
-  "ws@>=8.0.0 <8.23.0": 8.23.1
+  "ws@>=8.0.0 <8.23.2": 8.23.4
 
 # Native build scripts must be explicitly approved (pnpm 12 `allowBuilds`).
 allowBuilds:
